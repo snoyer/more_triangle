@@ -1,7 +1,7 @@
 import logging
 from dataclasses import dataclass
 from itertools import pairwise
-from typing import Any, Callable, Iterable, Mapping, Sequence, TypeAlias, cast
+from typing import Any, Callable, Iterable, Literal, Mapping, Sequence, TypeAlias, cast
 
 import numpy as np
 import triangle
@@ -156,7 +156,9 @@ class TriangleInput(
         if self._holes:
             yield "holes"
 
-    def __getitem__(self, key: str, /):
+    def __getitem__(
+        self, key: Literal["vertices", "segments", "regions", "holes"] | str, /
+    ):
         if key == "vertices" and self._vertices:
             return list(self._vertices.keys())
         if key == "segments" and self._segments:
