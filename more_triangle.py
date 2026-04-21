@@ -36,7 +36,7 @@ class TriangleOptions:
     """`F` - Uses Steven Fortune's sweepline algorithm for Delaunay triangulation, rather than the divide-and-conquer algorithm."""
     only_vertical: bool = False
     """`l` - Uses only vertical cuts in the divide-and-conquer algorithm. By default, Triangle uses alternating vertical and horizontal cuts, which usually improve the speed except with vertex sets that are small or short and wide. This switch is primarily of theoretical interest."""
-    midpointegersplitting: bool = False
+    midpoint_splitting: bool = False
     """`s` - Specifies that segments should be forced into the triangulation by recursively splitting them at their midpoints, rather than by generating a constrained Delaunay triangulation. Segment splitting is true to Ruppert's original algorithm, but can create needlessly small triangles. This switch is primarily of theoretical interest."""
     check_consistency: bool = False
     """`C` - Check the consistency of the final mesh. Uses exact arithmetic for checking, even if the -X switch is used. Useful if you suspect Triangle is buggy."""
@@ -73,7 +73,7 @@ class TriangleOptions:
                 yield f"S{self.max_Steiner}"
             if self.only_vertical:
                 yield "l"
-            if self.midpointegersplitting:
+            if self.midpoint_splitting:
                 yield "s"
             if self.check_consistency:
                 yield "C"

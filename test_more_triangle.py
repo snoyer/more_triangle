@@ -20,7 +20,7 @@ from more_triangle import TriangleInput, TriangleOptions
         (TriangleOptions(incremental_Delaunay=True, Delaunay=True), "Di"),
         (TriangleOptions(sweepline_Delaunay=True, Delaunay=True), "DF"),
         (TriangleOptions(convex_hull=True, exact_arithmetic=False), "cX"),
-        (TriangleOptions(max_Steiner=5, midpointegersplitting=True), "S5s"),
+        (TriangleOptions(max_Steiner=5, midpoint_splitting=True), "S5s"),
         (TriangleOptions(max_Steiner=0), "S0"),
         (TriangleOptions(neighbors=True, edges=True), "ne"),
         (TriangleOptions(only_vertical=True, check_consistency=True), "lC"),
