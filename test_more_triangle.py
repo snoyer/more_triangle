@@ -134,10 +134,20 @@ def test_input_holes():
     }
 
 
-def test_input_key_error():
+def test_input_getitem():
+    tri = TriangleInput()
+    tri.add_segments([(0, 0), (1, 0), (0, 1)], closed=True)
+    assert tri["vertices"] == [(0, 0), (1, 0), (0, 1)]
+
+
+def test_input_getitem_error_invalid():
     tri = TriangleInput()
     with raises(KeyError):
         tri["foobar"]
+
+
+def test_input_getitem_error_missing():
+    tri = TriangleInput()
     with raises(KeyError):
         tri["vertices"]
 
@@ -197,7 +207,7 @@ def test_triangulate_empty(caplog: LogCaptureFixture):
 
 def test_counts():
     c = counts(
-        {"a": "1" * 4, "b": "2" * 2, "c": "3" * 16, "d": 4},
-        {"a": "1" * 2, "b": "2" * 4},
+        {"a": ["a"] * 4, "b": ["b"] * 2, "c": ["c"] * 8, "d": 4},
+        {"a": ["a"] * 2, "b": ["b"] * 4},
     )
-    assert str(c) == "4 a (+2), 2 b (-2), 16 c, ? d"
+    assert str(c) == "4 a (+2), 2 b (-2), 8 c, ? d"

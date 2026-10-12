@@ -1,7 +1,8 @@
 import logging
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from itertools import pairwise
-from typing import Any, Callable, Iterable, Literal, Mapping, Sequence, TypeAlias, cast
+from typing import Any, Literal, TypeAlias, cast
 
 import numpy as np
 import triangle
@@ -193,9 +194,9 @@ class TriangleInput(
         indices = self.add_points(points)
         if closed and indices:
             indices.append(indices[0])
-        self._segments |= set(
-            ((i, j) if i < j else (j, i) for i, j in pairwise(indices) if i != j)
-        )
+        self._segments |= {
+            (i, j) if i < j else (j, i) for i, j in pairwise(indices) if i != j
+        }
         return indices
 
     def add_region(self, point: PointLike, attr: float = 0, max_area: float = -1):

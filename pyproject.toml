@@ -1,15 +1,20 @@
 [project]
 name = "more_triangle"
 version = "0.1.0"
-requires-python = ">=3.10"
-dependencies = ["triangle"]
+requires-python = ">=3.11"
+dependencies = [
+  "triangle",
+]
 
 [project.optional-dependencies]
-dev = ["pytest", "pytest-cov"]
+dev = [
+  "pytest",
+  "pytest-cov",
+]
 
 [build-system]
-requires = ["setuptools>=61.0"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [tool.setuptools]
 py-modules = ["more_triangle"]
