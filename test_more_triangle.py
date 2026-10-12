@@ -4,7 +4,7 @@ import numpy as np
 from pytest import LogCaptureFixture, mark, raises
 
 import more_triangle
-from more_triangle import TriangleInput, TriangleOptions
+from more_triangle import TriangleInput, TriangleOptions, counts
 
 
 @mark.parametrize(
@@ -162,11 +162,12 @@ def test_triangulate(caplog: LogCaptureFixture):
     )
 
     assert (
-        "triangulating 16 vertices, 16 segments, 3 regions, 2 holes with args 'paA'"
+        "triangulating 16 vertices, 16 segments, 3 regions, 2 holes with args 'paA' …"
         in caplog.text
     )
     assert (
-        "triangulated 20 vertices, 20 vertex_markers, 30 triangles, 30 triangle_attributes, 24 segments, 24 segment_markers, 2 holes, 3 regions"
+        "triangulating 16 vertices, 16 segments, 3 regions, 2 holes with args 'paA' ✔"
+        " 20 vertices (+4), 24 segments (+8), 20 vertex_markers, 30 triangles, 30 triangle_attributes, 24 segment_markers"
         in caplog.text
     )
 
@@ -192,3 +193,11 @@ def test_triangulate_empty(caplog: LogCaptureFixture):
         TriangleInput().triangulate()
 
     assert "triangulating nothing with args ''" in caplog.text
+
+
+def test_counts():
+    c = counts(
+        {"a": "1" * 4, "b": "2" * 2, "c": "3" * 16, "d": 4},
+        {"a": "1" * 2, "b": "2" * 4},
+    )
+    assert str(c) == "4 a (+2), 2 b (-2), 16 c, ? d"

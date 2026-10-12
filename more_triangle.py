@@ -1,5 +1,5 @@
 import logging
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import pairwise
 from typing import Any, Callable, Iterable, Literal, Mapping, Sequence, TypeAlias, cast
 
@@ -217,14 +217,19 @@ class TriangleInput(
     def triangulate(self, args: TriangleOptions | str = "") -> TriangleResult:
         args = str(args)
 
-        logger.debug("triangulating %s with args %r ...", counts(self), args)
+        logger.debug("triangulating %s with args %r …", counts(self), args)
 
         result = cast(
             dict[str, NDArray[Any]],
             triangle.triangulate(self, str(args or "")),
         )
 
-        logger.debug("triangulated %s", counts(result))
+        logger.debug(
+            "triangulating %s with args %r ✔ %s",
+            counts(self),
+            args,
+            counts(result, self),
+        )
 
         return TriangleResult(result)
 
@@ -236,12 +241,26 @@ class TriangleInput(
 @dataclass
 class counts:
     data: Mapping[Any, Any]
+    prev_data: Mapping[Any, Any] = field(default_factory=dict)
 
     def __str__(self):
-        if self.data:
-            return ", ".join(
-                f"{len(v) if hasattr(v, '__len__') else '?'} {k}"
-                for k, v in self.data.items()
-            )
-        else:
+        if not self.data:
             return "nothing"
+
+        def f():
+            old_order = {k: i for i, k in enumerate(self.prev_data)}
+            for k, v in sorted(
+                self.data.items(), key=lambda kv: old_order.get(kv[0], float("+inf"))
+            ):
+                try:
+                    new = len(v)
+                    try:
+                        old = len(self.prev_data[k])
+                        if new != old:
+                            yield f"{new} {k} ({new - old:+})"
+                    except KeyError:
+                        yield f"{new} {k}"
+                except TypeError:
+                    yield f"? {k}"
+
+        return ", ".join(f())
